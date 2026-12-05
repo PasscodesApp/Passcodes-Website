@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
     Smartphone,
     WifiOff,
@@ -9,9 +10,11 @@ import {
     FileSpreadsheet,
     Layers,
     ShieldCheck,
+    ExternalLink,
 } from "lucide-react";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { CRYPTO_SODIUM_URL } from "@/lib/constants";
 
 export function FeatureGrid() {
     return (
@@ -56,12 +59,13 @@ export function FeatureGrid() {
                                     On-Device Storage
                                 </h3>
                                 <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                                    Your passwords live strictly on your device
-                                    — never uploaded to any server or cloud
-                                    database. Passcodes operates with a
-                                    self-contained local database, guaranteeing
-                                    complete ownership over your stored
-                                    credentials.
+                                    Your passwords live on your device in a
+                                    self-contained SQLite database — never
+                                    uploaded to any cloud sync server. Optional
+                                    biometric or device screen-lock protection
+                                    and screenshot blocking on revealed
+                                    passwords safeguard local access, while
+                                    database encryption at rest is planned.
                                 </p>
 
                                 {/* Technical Architectural Pipeline: On-Device Data Flow */}
@@ -78,7 +82,7 @@ export function FeatureGrid() {
                                             </h4>
                                         </div>
                                         <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-400">
-                                            Zero Network Permissions
+                                            No Cloud Sync
                                         </span>
                                     </div>
 
@@ -95,7 +99,7 @@ export function FeatureGrid() {
                                                     Android Client
                                                 </div>
                                                 <div className="text-[10px] text-[var(--text-dim)]">
-                                                    Local IPC Only
+                                                    Biometric &amp; Screen Lock
                                                 </div>
                                             </div>
                                         </div>
@@ -130,7 +134,7 @@ export function FeatureGrid() {
                                                     Local SQLite
                                                 </div>
                                                 <div className="text-[10px] text-emerald-400">
-                                                    Zero Network Sockets
+                                                    No Cloud Accounts
                                                 </div>
                                             </div>
                                         </div>
@@ -145,13 +149,16 @@ export function FeatureGrid() {
                                         aria-hidden="true"
                                     />
                                     <span>
-                                        100% self-contained database with no
-                                        remote server reliance
+                                        Local SQLite vault; optional website
+                                        icons can be disabled in Settings
                                     </span>
                                 </div>
-                                <span className="font-mono text-[11px] text-[var(--accent-light)]">
-                                    No Internet Permission
-                                </span>
+                                <Link
+                                    href="/privacy"
+                                    className="font-medium text-[var(--accent-light)] underline underline-offset-2 transition-opacity hover:opacity-85"
+                                >
+                                    Privacy Policy (Draft)
+                                </Link>
                             </div>
                         </div>
                     </ScrollReveal>
@@ -304,54 +311,93 @@ export function FeatureGrid() {
                                     </span>
                                 </div>
                                 <h3 className="text-xl font-bold tracking-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent-light)] sm:text-2xl">
-                                    Import & Export
+                                    Import, Export &amp; Encrypted Backups
                                 </h3>
                                 <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-                                    Import and export compatible password data
-                                    using Google Passwords CSV format. Easily
-                                    manage and migrate your credentials across
-                                    devices with zero vendor lock-in.
+                                    Current{" "}
+                                    <code className="rounded bg-[var(--code-bg)] px-1 py-0.5 font-mono text-xs text-[var(--code-fg)]">
+                                        v4.0.0
+                                    </code>{" "}
+                                    releases support Google Passwords CSV
+                                    import/export. Upcoming{" "}
+                                    <code className="rounded bg-[var(--code-bg)] px-1 py-0.5 font-mono text-xs text-[var(--code-fg)]">
+                                        main
+                                    </code>{" "}
+                                    builds add Passcodes JSON and
+                                    password-protected{" "}
+                                    <code className="rounded bg-[var(--code-bg)] px-1 py-0.5 font-mono text-xs text-[var(--code-fg)]">
+                                        .passcodes
+                                    </code>{" "}
+                                    backups (plus a text-encryption tool):{" "}
+                                    <strong className="font-semibold text-[var(--text)]">
+                                        Argon2id
+                                    </strong>{" "}
+                                    derives a key from your backup password, and{" "}
+                                    <strong className="font-semibold text-[var(--text)]">
+                                        XChaCha20-Poly1305
+                                    </strong>{" "}
+                                    authenticated encryption (AEAD) protects and
+                                    verifies the file via{" "}
+                                    <strong className="font-semibold text-[var(--text)]">
+                                        libsodium
+                                    </strong>
+                                    .
                                 </p>
 
-                                {/* CSV Portability Visual Schema Preview */}
-                                <div className="bg-[var(--bg-base)]/80 mt-6 min-w-0 rounded-xl border border-[var(--border-light)] p-3.5 font-mono text-xs sm:p-4">
+                                {/* Export Formats & Upcoming Backup Cryptography Panel */}
+                                <div className="bg-[var(--bg-base)]/80 mt-6 min-w-0 rounded-xl border border-[var(--border-light)] p-3.5 text-xs sm:p-4">
                                     <div className="mb-2.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[var(--text-dim)]">
                                         <span className="flex items-center gap-1.5 font-medium text-[var(--text)]">
                                             <FileSpreadsheet
                                                 className="h-3.5 w-3.5 shrink-0 text-[var(--accent-light)]"
                                                 aria-hidden="true"
                                             />
-                                            Google Passwords CSV Format
+                                            Backup Formats &amp; Cryptography
                                         </span>
-                                        <span className="rounded bg-[var(--accent-subtle)] px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-light)]">
-                                            Zero Lock-In
+                                        <span className="rounded bg-[var(--accent-subtle)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-light)]">
+                                            CSV · JSON · .passcodes
                                         </span>
                                     </div>
-                                    <div className="min-w-0 overflow-x-auto rounded-lg border border-[var(--border-lighter)] bg-[var(--card-bg)] p-2.5 text-[11px]">
+                                    <div className="min-w-0 overflow-x-auto rounded-lg border border-[var(--border-lighter)] bg-[var(--card-bg)] p-2.5 font-mono text-[11px]">
                                         <div className="whitespace-nowrap text-[var(--text-dim)]">
                                             <span className="text-[var(--accent-light)]">
-                                                name
-                                            </span>
-                                            ,
-                                            <span className="text-[var(--accent-light)]">
-                                                url
-                                            </span>
-                                            ,
-                                            <span className="text-[var(--accent-light)]">
-                                                username
-                                            </span>
-                                            ,
-                                            <span className="text-[var(--accent-light)]">
-                                                password
-                                            </span>
-                                            ,
-                                            <span className="text-[var(--accent-light)]">
-                                                note
-                                            </span>
+                                                v4.0.0 CSV:
+                                            </span>{" "}
+                                            name,url,username,password,note
+                                            (plaintext)
                                         </div>
                                         <div className="mt-1 whitespace-nowrap text-[var(--text-muted)]">
-                                            github.com,https://github.com,user@email.com,••••••••,Sample
-                                            Key
+                                            <span className="text-emerald-700 dark:text-emerald-400">
+                                                main .passcodes:
+                                            </span>{" "}
+                                            password-protected; argon2id;
+                                            xchacha20-poly1305
+                                        </div>
+                                    </div>
+                                    <div className="mt-2.5 grid gap-2 text-[11px] sm:grid-cols-3">
+                                        <div className="rounded-lg border border-[var(--border-lighter)] bg-[var(--card-bg)] px-2.5 py-1.5">
+                                            <div className="text-[10px] text-[var(--text-dim)]">
+                                                Key Derivation
+                                            </div>
+                                            <div className="font-semibold text-[var(--text)]">
+                                                Argon2id (v1.3)
+                                            </div>
+                                        </div>
+                                        <div className="rounded-lg border border-[var(--border-lighter)] bg-[var(--card-bg)] px-2.5 py-1.5">
+                                            <div className="text-[10px] text-[var(--text-dim)]">
+                                                Authenticated Encryption
+                                            </div>
+                                            <div className="font-semibold text-[var(--text)]">
+                                                XChaCha20-Poly1305
+                                            </div>
+                                        </div>
+                                        <div className="rounded-lg border border-[var(--border-lighter)] bg-[var(--card-bg)] px-2.5 py-1.5">
+                                            <div className="text-[10px] text-[var(--text-dim)]">
+                                                Crypto Binding
+                                            </div>
+                                            <div className="font-semibold text-[var(--text)]">
+                                                libsodium (RN binding)
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -364,13 +410,22 @@ export function FeatureGrid() {
                                         aria-hidden="true"
                                     />
                                     <span>
-                                        Local file storage processing —
-                                        credentials never leave your custody
+                                        Google CSV &amp; Passcodes JSON exports
+                                        are unencrypted plaintext
                                     </span>
                                 </div>
-                                <span className="font-mono text-[11px] text-[var(--accent-light)]">
-                                    RFC 4180 Format
-                                </span>
+                                <Link
+                                    href={CRYPTO_SODIUM_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent-light)] underline underline-offset-2 transition-opacity hover:opacity-85"
+                                >
+                                    <span>sodium.ts on GitHub</span>
+                                    <ExternalLink
+                                        className="h-3 w-3"
+                                        aria-hidden="true"
+                                    />
+                                </Link>
                             </div>
                         </div>
                     </ScrollReveal>
