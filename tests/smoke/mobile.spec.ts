@@ -83,4 +83,16 @@ test.describe("Mobile Responsive Usability Tests", () => {
 
         expect(hasHorizontalOverflow, "Upgrade page has unexpected horizontal overflow").toBe(false);
     });
+
+    test("privacy page does not horizontally overflow viewport on mobile", async ({ page, isMobile }) => {
+        test.skip(!isMobile, "Horizontal overflow check targeted for mobile viewports");
+
+        await page.goto("/privacy/");
+
+        const hasHorizontalOverflow = await page.evaluate(() => {
+            return document.documentElement.scrollWidth > window.innerWidth;
+        });
+
+        expect(hasHorizontalOverflow, "Privacy page has unexpected horizontal overflow").toBe(false);
+    });
 });

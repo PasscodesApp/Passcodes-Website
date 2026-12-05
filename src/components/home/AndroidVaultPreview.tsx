@@ -196,7 +196,7 @@ export function AndroidVaultPreview({
                     </div>
                     <div className="flex items-center gap-2">
                         <span
-                            title="Offline: No internet permissions requested in AndroidManifest"
+                            title="Local-first: Credentials stay on your device without cloud sync"
                             className="flex items-center gap-1 text-emerald-400"
                         >
                             <WifiOff className="h-3 w-3" aria-hidden="true" />

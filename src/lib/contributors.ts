@@ -36,7 +36,7 @@ export const FEATURED_CONTRIBUTORS: ContributorProfile[] = [
     },
     {
         name: "Achmad Daniel Syahputra",
-        role: "Code Reviewer",
+        role: "UI/UX Designer",
         login: "kudanilll",
         linkedin: "https://www.linkedin.com/in/achmaddaniel/",
         github: "https://github.com/kudanilll",

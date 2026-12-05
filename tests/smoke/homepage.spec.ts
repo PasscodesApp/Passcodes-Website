@@ -45,4 +45,19 @@ test.describe("Homepage Smoke Tests", () => {
         await expect(page.getByRole("heading", { name: "Designed for Offline Privacy" })).toBeVisible();
         await expect(page.getByRole("heading", { name: "100% Open Source" })).toBeVisible();
     });
+
+    test("security messaging uses accurate Argon2id, XChaCha20-Poly1305, and libsodium scope", async ({ page }) => {
+        await expect(page.getByText(/Argon2id/i).first()).toBeVisible();
+        await expect(page.getByText(/XChaCha20-Poly1305/i).first()).toBeVisible();
+        await expect(page.getByText(/libsodium/i).first()).toBeVisible();
+        await expect(page.getByText(/Zero Network Permissions/i)).toHaveCount(0);
+        await expect(page.getByText(/No Internet Permission/i)).toHaveCount(0);
+
+        const sodiumLink = page.getByRole("link", { name: /sodium\.ts on GitHub/i });
+        await expect(sodiumLink).toBeVisible();
+        await expect(sodiumLink).toHaveAttribute(
+            "href",
+            "https://github.com/PasscodesApp/Passcodes/blob/main/src/features/crypto/sodium.ts"
+        );
+    });
 });

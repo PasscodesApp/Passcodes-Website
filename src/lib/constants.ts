@@ -31,6 +31,9 @@ export const GITHUB_REPO_URL = `https://github.com/${REPO_PATH}`;
 export const GITHUB_ISSUES_URL = `${GITHUB_REPO_URL}/issues`;
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
 export const LICENSE_URL = `${GITHUB_REPO_URL}/blob/main/LICENSE.txt`;
+export const PRIVACY_POLICY_URL = `${GITHUB_REPO_URL}/blob/main/PRIVACY.md`;
+export const SECURITY_POLICY_URL = `${GITHUB_REPO_URL}/blob/main/SECURITY.md`;
+export const CRYPTO_SODIUM_URL = `${GITHUB_REPO_URL}/blob/main/src/features/crypto/sodium.ts`;
 
 export const PASSCODES_DOCS_REPO_URL =
     "https://github.com/PasscodesApp/Passcodes-Docs";
