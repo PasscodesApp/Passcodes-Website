@@ -1,0 +1,193 @@
+import {
+    CRYPTO_SODIUM_URL,
+    GITHUB_REPO_URL,
+    PRIVACY_POLICY_URL,
+    SECURITY_POLICY_URL,
+} from "@/lib/constants";
+
+export interface PolicySectionLink {
+    id: string;
+    title: string;
+}
+
+export const PRIVACY_POLICY_SOURCE = {
+    repository: "PasscodesApp/Passcodes",
+    filePath: "PRIVACY.md",
+    branch: "main",
+    inspectedCommitSha: "55f873fdc924ab791521e7625afcd56b9d381050",
+    inspectedCommitShort: "55f873f",
+    policyLastModifiedSha: "0579ed47f27f481967a592acfbd7509c7f46caef",
+    policyLastModifiedShort: "0579ed4",
+    policyLastModifiedDate: "2026-12-03",
+    canonicalUrl: PRIVACY_POLICY_URL,
+    pinnedSnapshotUrl: `${GITHUB_REPO_URL}/blob/55f873fdc924ab791521e7625afcd56b9d381050/PRIVACY.md`,
+    securityPolicyUrl: SECURITY_POLICY_URL,
+    cryptoSourceUrl: CRYPTO_SODIUM_URL,
+    isDraft: true,
+    effectiveStatus: "Not yet effective (tentative: 2027-01-01)",
+    latestReleasedAppVersion: "v4.0.0",
+    latestReleasedAppDate: "2026-10-21",
+    unreleasedMainVersion: "v4.0.1 - STABLE RC.7",
+} as const;
+
+/**
+ * Verbatim snapshot of PasscodesApp/Passcodes/PRIVACY.md
+ * at commit 55f873fdc924ab791521e7625afcd56b9d381050.
+ */
+export const UPSTREAM_PRIVACY_POLICY_MARKDOWN = `# Privacy Policy
+
+**Passcodes**
+
+**Effective date:** Not yet effective. (probably, 2027-01-01)
+
+> **DRAFT.** This privacy policy is a draft. It describes how Passcodes works
+> today as best we understand it, but it has not been through a formal review and
+> it is not legal advice. We plan to make it more complete and more effective in
+> the near future, and making it effective as soon as possible is a priority for
+> the project. If something here is unclear or looks wrong, please tell us (see
+> Contact).
+
+> **Important.** Passcodes is a beta, open-source project. Your data is **not
+> encrypted yet**. Encryption is planned. Until it is available, please do not
+> rely on Passcodes as the only place your important passwords are kept.
+
+## Our approach
+
+Passcodes is a local-first password manager. Your information is stored on your
+device. We do not require an account, and we do not run a service that stores
+your passwords. We do not sell your data, show ads, or use tracking or
+analytics tools.
+
+## Information Passcodes handles
+
+Passcodes handles the information you choose to put into it, such as:
+
+- **Saved logins**: site or app names, usernames, passwords, notes, web
+  addresses and the categories you create.
+- **Autofill details** (optional): personal details such as your name, email
+  addresses, phone numbers, birth date and address, if you add them to use
+  with Autofill.
+- **App settings and preferences**, such as security options and display choices.
+
+This information stays on your device. The developers do not receive it.
+
+## How your information is used
+
+Your information is used only to provide the features of the app: storing and
+showing your passwords, organising them, generating new passwords, importing and
+exporting your data, and filling forms and logins on your device when you use
+Autofill.
+
+## When information leaves your device
+
+Passcodes only shares information in the following situations:
+
+- **Website icons.** To show a site's icon, the app can request it from an
+  icon service. This sends the site's **domain name** (and, as with any
+  internet request, your IP address) to the service you select in Settings.
+  You can turn this off. Your usernames and passwords are never sent.
+- **Exports and backups.** When you export your data, a file is created where
+  you choose to save it. The Google CSV and Passcodes JSON files are **not
+  encrypted**; anyone who can open them can read them. The encrypted Passcodes
+  backup (\`.passcodes\`) is locked with a password you choose. Passcodes does not
+  store or recover that password: if you forget it, the file cannot be opened.
+  The JSON and encrypted backups also include items in Recently deleted. You are
+  responsible for keeping exported files safe.
+- **Autofill.** If you enable Autofill, Passcodes provides your saved
+  information to the app or website you are using, through your device's
+  Autofill system.
+- **Clipboard and links.** Copying a password places it on your device's
+  clipboard, which other apps may be able to read. Opening a link takes you to
+  another app or website with its own privacy practices.
+
+We do not share your information with advertisers or data brokers.
+
+## Third-party services
+
+The optional icon services are operated by third parties (such as Google,
+DuckDuckGo or Favicon.im) and are governed by their own privacy policies. The
+app stores and distribution platforms you use to get Passcodes also have their
+own policies.
+
+## Security
+
+We take reasonable steps to protect your information, including an optional
+app lock using your device's biometrics or screen lock, protection against
+screenshots in sensitive screens, confirmation before exporting your data, and
+turning off device backups of the app's data.
+
+No method of storage is completely secure. Because Passcodes does not encrypt
+your data yet, the security of your information also depends on your device:
+keep a screen lock enabled, keep your system up to date, and keep control of
+your phone. If you find a security problem, please report it privately as
+described in [\`SECURITY.md\`](./SECURITY.md).
+
+## Data retention and deletion
+
+Your information is kept on your device until you delete it. Deleting a
+password may first move it to a "recently deleted" area, from which you can
+restore it or remove it permanently. Uninstalling the app or clearing its
+storage removes the data kept inside the app, but not files you exported or
+copied elsewhere.
+
+Because we do not hold a copy of your data, we cannot recover it or delete it
+on your behalf.
+
+## Your choices
+
+You control your information in the app: you can edit or delete your data,
+export it, change security and Autofill settings, turn off website icons, and
+disable Autofill in your device settings.
+
+## Children
+
+Passcodes is not directed at children, and we do not knowingly collect personal
+information from them.
+
+## Changes to this policy
+
+We may update this policy from time to time. Updates are published in this
+repository with a new effective date, and the history of changes is visible
+there. If we add features that change how information is handled, such as
+accounts, syncing, analytics or encryption, we will update this policy.
+
+## Contact
+
+For questions about this policy, contact **jeeldobariya38@gmail.com** or open a
+discussion in the project's [GitHub repository](https://github.com/PasscodesApp/Passcodes).
+To report a security vulnerability, see [\`SECURITY.md\`](./SECURITY.md).
+`;
+
+export function headingToSlug(heading: string): string {
+    return heading
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .replace(/\s+/g, "-");
+}
+
+/**
+ * Extracts `##` section headings deterministically from the verbatim snapshot
+ * for compact in-page section navigation.
+ */
+export const PRIVACY_POLICY_SECTIONS: PolicySectionLink[] =
+    UPSTREAM_PRIVACY_POLICY_MARKDOWN.split("\n")
+        .filter((line) => line.startsWith("## "))
+        .map((line) => {
+            const title = line.replace(/^##\s+/, "").trim();
+            return {
+                id: headingToSlug(title),
+                title,
+            };
+        });
+
+/**
+ * Body excluding only the leading `# Privacy Policy` title line so the page
+ * keeps a single semantic `<h1>` in the document header while rendering all
+ * remaining upstream content verbatim.
+ */
+export const UPSTREAM_PRIVACY_POLICY_BODY =
+    UPSTREAM_PRIVACY_POLICY_MARKDOWN.replace(
+        /^#\s+Privacy Policy\s*\r?\n+/,
+        ""
+    );

@@ -129,6 +129,14 @@ export function Footer() {
                         <ul className="space-y-2.5 text-sm">
                             <li>
                                 <Link
+                                    href="/privacy"
+                                    className="text-[var(--footer-muted)] transition-colors hover:text-[var(--text)]"
+                                >
+                                    Privacy Policy
+                                </Link>
+                            </li>
+                            <li>
+                                <Link
                                     href={`mailto:${CONTACT_EMAIL}`}
                                     className="text-[var(--footer-muted)] transition-colors hover:text-[var(--text)]"
                                 >
