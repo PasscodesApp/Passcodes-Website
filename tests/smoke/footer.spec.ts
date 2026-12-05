@@ -39,4 +39,15 @@ test.describe("Footer Contributor Credit & Integrity Tests", () => {
         await expect(footer.getByText(/Crafted for privacy and local control/i)).toBeVisible();
         await expect(footer.getByText(/zero cloud, zero trackers/i)).toBeVisible();
     });
+
+    test("footer includes Privacy Policy link navigating to /privacy/", async ({ page }) => {
+        const footer = page.locator("footer.site-footer");
+        const privacyLink = footer.getByRole("link", { name: "Privacy Policy" });
+        await expect(privacyLink).toBeVisible();
+        await expect(privacyLink).toHaveAttribute("href", /\/privacy\/?$/);
+
+        await privacyLink.click();
+        await expect(page).toHaveURL(/\/privacy\/?$/);
+        await expect(page.getByRole("heading", { name: "Privacy Policy", level: 1 })).toBeVisible();
+    });
 });

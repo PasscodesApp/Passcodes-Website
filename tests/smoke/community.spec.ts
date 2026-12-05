@@ -36,4 +36,14 @@ test.describe("Community Page Smoke Tests", () => {
         const githubLink = harshaCard.locator("a[href*='github.com/harsha-vardhan-burra']");
         await expect(githubLink).toBeVisible();
     });
+
+    test("Achmad Daniel Syahputra card displays UI/UX Designer role and preserved links", async ({ page }) => {
+        const achmadCard = page.locator(".card").filter({ hasText: "Achmad Daniel Syahputra" });
+        await expect(achmadCard).toBeVisible();
+        await expect(achmadCard).toHaveCount(1);
+
+        await expect(achmadCard.locator(".role")).toHaveText("UI/UX Designer");
+        await expect(achmadCard.locator("a[href='https://github.com/kudanilll']")).toBeVisible();
+        await expect(achmadCard.locator("a[href='https://www.linkedin.com/in/achmaddaniel/']")).toBeVisible();
+    });
 });
