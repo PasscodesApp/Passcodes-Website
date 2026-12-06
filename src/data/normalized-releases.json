@@ -34,46 +34,57 @@
     "date": "2026-10-21",
     "releaseType": "Stable",
     "category": "Features",
-    "summary": "Major v4 update featuring an in-app password generator, Android autofill module, password search, and category-based password organizing, plus APK size optimization through split architecture builds.",
+    "summary": "Major v4 update featuring an in-app password generator, Android autofill module, password search, category-based password organizing, improved import/export, and APK size optimization through split architecture builds.",
     "highlights": [
-      "Feat: Enhance User Experience For Passwords Manager by @07RehanAli in https://github.com/PasscodesApp/Passcodes/pull/220",
-      "Feat: Search Password & Consistent UI / UX. by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/221",
-      "Feat: Password Generator by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/222",
-      "Feat: Added Autofill Module. V1. (Android) by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/223",
-      "Feat: Enhance UX. by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/225"
+      "**Password Generator**: Introduced an in-app password generator with customizable generation options. (@JeelDobariya38)",
+      "**Android Autofill (V1)**: Introduced an Android autofill module for automatically filling saved credentials. (@JeelDobariya38)",
+      "**Password Search**: Added password search functionality with consistent UI/UX. (@JeelDobariya38)",
+      "**Category-Based Organization**: Added support for organizing passwords into categories. (@JeelDobariya38)",
+      "**APK Size Optimization**: Introduced architecture-specific APK builds to reduce download sizes. (@JeelDobariya38)",
+      "**Improved Password Management**: Enhanced the overall password management experience. (@07RehanAli)"
     ],
     "sections": [
       {
-        "title": "🚀 New Features",
+        "title": "Added",
         "items": [
-          "Feat: Enhance User Experience For Passwords Manager by @07RehanAli in https://github.com/PasscodesApp/Passcodes/pull/220",
-          "Feat: Search Password & Consistent UI / UX. by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/221",
-          "Feat: Password Generator by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/222",
-          "Feat: Added Autofill Module. V1. (Android) by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/223",
-          "Feat: Enhance UX. by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/225",
-          "Feat: Enhance Password Generator by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/227",
-          "Feat: Category-Based Password Organizing by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/229",
-          "Feat: Improve Import & Export Passwords. by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/230",
-          "Refactor: Screenshots Protection Feature by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/231",
-          "Migrate: Unix Timestamp by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/233",
-          "Chore: v4.0.0 & APK Size Optimization by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/234"
+          "**Password Search**: Added password search functionality with consistent UI/UX. (@JeelDobariya38) ([#221](https://github.com/PasscodesApp/Passcodes/pull/221))",
+          "**Password Generator**: Introduced an in-app password generator. (@JeelDobariya38) ([#222](https://github.com/PasscodesApp/Passcodes/pull/222))",
+          "**Android Autofill Module (V1)**: Added an Android autofill module for automatically filling saved credentials. (@JeelDobariya38) ([#223](https://github.com/PasscodesApp/Passcodes/pull/223))",
+          "**Category-Based Password Organizing**: Added support for organizing passwords into categories. (@JeelDobariya38) ([#229](https://github.com/PasscodesApp/Passcodes/pull/229))"
         ]
       },
       {
-        "title": "🐛 Bug Fixes",
+        "title": "Changed",
         "items": [
-          "Fix(settings): correct Telegram social link by @harsha-vardhan-burra in https://github.com/PasscodesApp/Passcodes/pull/219",
-          "Fix: Autofill Styling Errors. by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/224"
+          "**Improved Password Management**: Enhanced the overall password management experience. (@07RehanAli) ([#220](https://github.com/PasscodesApp/Passcodes/pull/220))",
+          "**Improved User Experience**: Refined application usability and UI/UX. (@JeelDobariya38) ([#225](https://github.com/PasscodesApp/Passcodes/pull/225))",
+          "**Enhanced Password Generator**: Improved password generator functionality. (@JeelDobariya38) ([#227](https://github.com/PasscodesApp/Passcodes/pull/227))",
+          "**Improved Import & Export**: Enhanced password import and export functionality. (@JeelDobariya38) ([#230](https://github.com/PasscodesApp/Passcodes/pull/230))",
+          "**Database Access Layer**: Refactored database access for better maintainability. (@JeelDobariya38) ([#226](https://github.com/PasscodesApp/Passcodes/pull/226))",
+          "**Dependency Updates**: Updated project dependencies. (@JeelDobariya38) ([#228](https://github.com/PasscodesApp/Passcodes/pull/228))",
+          "**Performance & Optimization**: Improved internal performance and application architecture. (@JeelDobariya38) ([#232](https://github.com/PasscodesApp/Passcodes/pull/232))",
+          "**APK Size Optimization**: Added architecture-specific APK builds to reduce download sizes. (@JeelDobariya38) ([#234](https://github.com/PasscodesApp/Passcodes/pull/234))"
         ]
       },
       {
-        "title": "🛠 Code Refactoring",
+        "title": "Fixed",
         "items": [
-          "Refactor: Database Access Layer by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/226",
-          "Chore: Update To Latest Dependencies by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/228",
-          "Refactor: Optimization & Enhancements by @JeelDobariya38 in https://github.com/PasscodesApp/Passcodes/pull/232",
-          "@harsha-vardhan-burra made their first contribution in https://github.com/PasscodesApp/Passcodes/pull/219",
-          "@07RehanAli made their first contribution in https://github.com/PasscodesApp/Passcodes/pull/220"
+          "**Telegram Community Link**: Fixed the Telegram social link in application settings. (@harsha-vardhan-burra) ([#219](https://github.com/PasscodesApp/Passcodes/pull/219))",
+          "**Autofill Styling**: Fixed styling issues in the Android autofill module. (@JeelDobariya38) ([#224](https://github.com/PasscodesApp/Passcodes/pull/224))"
+        ]
+      },
+      {
+        "title": "Security & Improvements",
+        "items": [
+          "**Screenshot Protection**: Refactored the screenshot protection feature. (@JeelDobariya38) ([#231](https://github.com/PasscodesApp/Passcodes/pull/231))",
+          "**Unix Timestamp Migration**: Migrated timestamp handling to Unix timestamps for improved consistency. (@JeelDobariya38) ([#233](https://github.com/PasscodesApp/Passcodes/pull/233))"
+        ]
+      },
+      {
+        "title": "Contributors",
+        "items": [
+          "**@harsha-vardhan-burra**: Made their first contribution to Passcodes. ([#219](https://github.com/PasscodesApp/Passcodes/pull/219))",
+          "**@07RehanAli**: Made their first contribution to Passcodes. ([#220](https://github.com/PasscodesApp/Passcodes/pull/220))"
         ]
       }
     ],
